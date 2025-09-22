@@ -1,0 +1,48 @@
+#define LED 7
+
+int T = 1000;
+int rate = 0;
+
+void setup() {
+  pinMode(LED, OUTPUT);
+}
+
+void loop() {
+  pattern(10000);
+  pattern(1000);
+  pattern(100);
+}
+
+void setT(int t) {
+  T = t;
+}
+
+void setRate(int r) {
+  rate = r;
+}
+
+void cycle() {
+  int t_on = (long)T * rate / 100;
+  int t_off = T - t_on;
+
+  if (t_on > 0) {
+    digitalWrite(LED, HIGH);
+    delayMicroseconds(t_on);
+  }
+  if (t_off > 0) {
+    digitalWrite(LED, LOW);
+    delayMicroseconds(t_off);
+  }
+}
+
+void pattern(int t) {
+  setT(t);
+  for (int r = 0; r <= 100; r++) {
+    setRate(r);
+    for (int i = 0; i < 10; i++) cycle();
+  }
+  for (int r = 100; r >= 0; r--) {
+    setRate(r);
+    for (int i = 0; i < 10; i++) cycle();
+  }
+}
